@@ -1,0 +1,363 @@
+/* Hocam burada sitenin genel görünümünü teknoloji temalı yaptım */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family:
+    Segoe UI,
+    sans-serif;
+  background: linear-gradient(135deg, #0f172a, #1e3a8a);
+  color: white;
+}
+
+/* Hocam burada menüyü sabit tuttum */
+
+.t-menu-alani {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+
+.t-menu-alani a {
+  color: white;
+  text-decoration: none;
+  font-size: 18px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.t-menu-alani a:hover {
+  color: #00d4ff;
+  text-shadow: 0 0 10px #00d4ff;
+}
+
+/* Hocam burada büyük kapak alanı oluşturdum */
+
+.t-kapak-alani {
+  position: relative;
+  height: 500px;
+  overflow: hidden;
+}
+
+/* Hocam burada resmi tam ekrana yaydım */
+
+.t-kapak-alani img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(40%);
+}
+
+/* Hocam burada yazıyı resmin üstüne getirmek için z-index kullandım */
+
+.t-karsilama-yazisi {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  text-align: center;
+}
+
+.t-karsilama-yazisi h1 {
+  font-size: 65px;
+  margin-bottom: 15px;
+  text-shadow: 0 0 20px #00d4ff;
+}
+
+.t-karsilama-yazisi p {
+  font-size: 22px;
+  margin-bottom: 25px;
+}
+
+.t-buton {
+  color: #1e293b;
+  background: #00d4ff;
+  border: none;
+  text-decoration: none;
+  padding: 14px 30px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.t-buton:hover {
+  color: white;
+  transform: scale(1.05);
+  box-shadow: 0 0 25px #00d4ff;
+}
+
+.t-buton:active {
+  color: white;
+}
+/* Hocam burada bölüm başlıklarını ortaladım */
+
+.t-baslik-alani {
+  text-align: center;
+  margin-top: 50px;
+}
+
+.t-baslik-alani h2 {
+  font-size: 40px;
+}
+
+/* Hocam burada video ve harita bölümlerini ortaladım */
+
+.t-video-alani,
+.t-harita-alani,
+.t-iletisim-alani {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.t-video-alani iframe,
+.t-harita-alani iframe {
+  max-width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 0 25px rgba(0, 212, 255, 0.4);
+}
+
+/* Hocam burada iletişim formunu cam efekti ile tasarladım */
+
+.t-iletisim-formu {
+  width: 600px;
+  max-width: 90%;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  padding: 30px;
+  border-radius: 20px;
+}
+
+.t-iletisim-formu input,
+.t-iletisim-formu select,
+.t-iletisim-formu textarea {
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+}
+
+.t-radio-grup {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+}
+
+.t-alt-bilgi {
+  text-align: center;
+  padding: 40px;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.t-alt-bilgi p {
+  margin: 10px;
+}
+
+/* Hocam burada haber kartlarını yan yana dizmek için flex kullandım */
+
+.t-haber-kutusu {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding: 50px;
+}
+
+.t-haber-karti {
+  width: 320px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: 0.4s;
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+}
+
+.t-haber-karti:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 30px #00d4ff;
+}
+
+.t-haber-karti img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.t-haber-karti h3 {
+  padding: 15px;
+}
+
+.t-haber-karti p {
+  padding: 0 15px 20px;
+}
+
+/* Hocam burada tablo için nth-child kullandım */
+
+.t-haber-tablosu {
+  width: 90%;
+  margin: 40px auto;
+  border-collapse: collapse;
+}
+
+.t-haber-tablosu th {
+  background: #00d4ff;
+  color: black;
+}
+
+.t-haber-tablosu th,
+.t-haber-tablosu td {
+  padding: 15px;
+}
+
+.t-haber-tablosu tr:nth-child(even) {
+  background: #1e293b;
+}
+
+.t-haber-tablosu tr:nth-child(odd) {
+  background: #334155;
+}
+
+.t-form-alani {
+  min-height: 80vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.t-form-kutusu {
+  width: 400px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  padding: 35px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+}
+
+.t-form-kutusu h2 {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.t-form-kutusu input {
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  outline: none;
+}
+
+.t-form-kutusu a {
+  color: #00d4ff;
+  text-decoration: none;
+}
+
+.t-form-kutusu p {
+  text-align: center;
+}
+
+.t-haber-tablosu a {
+  color: #00d4ff;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.t-haber-tablosu a:hover {
+  text-shadow: 0 0 10px #00d4ff;
+}
+
+.t-admin-baslik {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.t-admin-baslik h1 {
+  font-size: 48px;
+  text-shadow: 0 0 20px #00d4ff;
+}
+
+.t-admin-baslik p {
+  color: #cbd5e1;
+}
+
+.t-admin-istatistik {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin: 40px;
+  flex-wrap: wrap;
+}
+
+.t-istatistik-kart {
+  width: 220px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+}
+
+.t-istatistik-kart span {
+  font-size: 40px;
+  font-weight: bold;
+  color: #00d4ff;
+}
+
+.t-admin-kart {
+  width: 700px;
+  max-width: 90%;
+  margin: auto;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  padding: 35px;
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+}
+.t-admin-haber-kart {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  margin: 15px 0;
+  border-radius: 15px;
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+  transition: 0.3s;
+}
+
+.t-admin-haber-kart:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px #00d4ff;
+}
+
+#haberListesi {
+  width: 800px;
+  max-width: 95%;
+  margin: auto;
+}
+
+#haberListesi h3 {
+  margin-bottom: 10px;
+}
+
+#haberListesi small {
+  display: block;
+  margin-bottom: 15px;
+  color: #00d4ff;
+}

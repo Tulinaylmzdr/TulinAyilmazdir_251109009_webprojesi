@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Admin Panel</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav class="t-menu-alani">
+      <a href="/index.html">Anasayfa</a>
+      <a href="/haberler.html">Haberler</a>
+      <a href="/logout">Çıkış Yap</a>
+    </nav>
+    <div class="t-admin-baslik">
+      <h1>📰 Yönetim Paneli</h1>
+      <p>Teknoloji Haberleri Yönetim Sistemi</p>
+    </div>
+
+    <div class="t-admin-istatistik">
+      <div class="t-istatistik-kart">
+        <h3>Toplam Haber</h3>
+        <span id="haberSayisi">0</span>
+      </div>
+
+      <div class="t-istatistik-kart">
+        <h3>Kategoriler</h3>
+        <span>5</span>
+      </div>
+    </div>
+    
+
+    <div class="t-form-alani">
+
+  <div class="t-admin-kart">
+
+    <form class="t-form-kutusu" action="/haber-ekle" method="POST">
+        <h2>Haber Ekle</h2>
+
+        <input type="text" name="baslik" placeholder="Başlık" />
+
+        <input type="text" name="ozet" placeholder="Özet" />
+
+        <select name="kategori_id">
+          <option value="1">Yapay Zeka</option>
+
+          <option value="2">Mobil Teknoloji</option>
+
+          <option value="3">Donanım</option>
+
+          <option value="4">Yazılım</option>
+
+          <option value="5">Oyun</option>
+        </select>
+
+        <button class="t-buton">Ekle</button>
+      </form>
+      </div>
+    </div>
+      <hr />
+
+      <h2>Haber Listesi</h2>
+
+      <div id="haberListesi"></div>
+
+      <script>
+        fetch("/haberler")
+          .then((res) => res.json())
+          .then((data) => {
+            let html = "";
+
+            data.forEach((haber) => {
+              html += `
+       <div class="t-admin-haber-kart">
+            <h3>${haber.baslik}</h3>
+            <p>${haber.ozet}</p>
+            <small>Kategori: ${haber.kategori_adi}</small>
+
+            <form method="POST" action="/haber-sil">
+                <input type="hidden" name="id" value="${haber.id}">
+                <button class="t-buton">Sil</button>
+            </form>
+        </div>
+        `;
+            });
+
+            document.getElementById("haberListesi").innerHTML = html;
+            document.getElementById("haberSayisi").innerText = data.length;
+          });
+      </script>
+    </div>
+  </body>
+</html>

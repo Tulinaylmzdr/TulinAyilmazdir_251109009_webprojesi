@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Kayıt Ol</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <nav class="t-menu-alani">
+      <a href="index.html">Anasayfa</a>
+      <a href="haberler.html">Haberler</a>
+      <a href="giris.html">Giriş</a>
+    </nav>
+
+    <div class="t-form-alani">
+      <form class="t-form-kutusu" action="/kayit" method="POST">
+        <h2>Kayıt Ol</h2>
+
+        <input
+          type="text"
+          name="kullanici_adi"
+          placeholder="Kullanıcı Adı"
+          required
+        />
+
+        <input type="email" name="email" placeholder="E-Posta" required />
+
+        <input type="password" name="sifre" placeholder="Şifre" required />
+
+        <button type="submit" class="t-buton">Kayıt Ol</button>
+      </form>
+    </div>
+  </body>
+</html>
